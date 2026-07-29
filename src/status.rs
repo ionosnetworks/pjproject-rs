@@ -47,7 +47,7 @@ impl fmt::Display for PjStatus {
         unsafe {
             let pj_str = pj::pj_strerror(
                 self.0,
-                msg.as_mut_ptr() as *mut i8,
+                msg.as_mut_ptr() as *mut std::os::raw::c_char,
                 pj::PJ_ERR_MSG_SIZE as _,
             );
             msg.set_len(pj_str.slen as _);

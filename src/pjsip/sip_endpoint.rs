@@ -26,7 +26,7 @@ impl PjSipEndpoint {
         let status = unsafe {
             pj::pjsip_endpt_create(
                 caching_pool.factory_mut().as_mut(),
-                name.as_ref().as_ptr() as *const i8,
+                name.as_ref().as_ptr() as *const std::os::raw::c_char,
                 &mut pjsip_endpoint,
             )
         };

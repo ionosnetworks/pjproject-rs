@@ -22,7 +22,7 @@ impl PjPool {
         increment_size: usize,
     ) -> Self {
         let name = name.as_ref();
-        let name = name.as_ptr() as *const i8;
+        let name = name.as_ptr() as *const std::os::raw::c_char;
         let pool = unsafe {
             pj::pj_pool_create(
                 caching_pool.factory_mut().as_mut(),

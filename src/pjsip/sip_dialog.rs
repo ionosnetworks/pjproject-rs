@@ -20,10 +20,10 @@ impl PjSipDialog {
         let status = unsafe {
             pj::pjsip_dlg_create_uac(
                 ua.as_ptr() as *mut _,
-                &pj::pj_str(local_uri.as_ref().as_ptr() as *mut i8),
-                &pj::pj_str(local_contact.as_ref().as_ptr() as *mut i8),
-                &pj::pj_str(remote_uri.as_ref().as_ptr() as *mut i8),
-                &pj::pj_str(target.as_ref().as_ptr() as *mut i8),
+                &pj::pj_str(local_uri.as_ref().as_ptr() as *mut std::os::raw::c_char),
+                &pj::pj_str(local_contact.as_ref().as_ptr() as *mut std::os::raw::c_char),
+                &pj::pj_str(remote_uri.as_ref().as_ptr() as *mut std::os::raw::c_char),
+                &pj::pj_str(target.as_ref().as_ptr() as *mut std::os::raw::c_char),
                 &mut dialog,
             )
         };

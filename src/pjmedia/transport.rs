@@ -26,12 +26,12 @@ impl<U> PjMediaTransport<U> {
         options: u32,
     ) -> Result<Self, Error> {
         let mut transport = std::ptr::null_mut();
-        let name = name.as_ref().as_ptr() as *const i8;
+        let name = name.as_ref().as_ptr() as *const std::os::raw::c_char;
         let addr = addr.as_ref().map(|a| a.as_ref());
 
         let status = unsafe {
             if let Some(addr) = addr {
-                let addr = pj::pj_str(addr.as_ptr() as *mut i8);
+                let addr = pj::pj_str(addr.as_ptr() as *mut std::os::raw::c_char);
                 if let Some(af) = af {
                     pj::pjmedia_transport_udp_create3(
                         endpt.as_mut_ptr(),
